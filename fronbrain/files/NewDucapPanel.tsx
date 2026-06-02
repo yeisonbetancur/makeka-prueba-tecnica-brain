@@ -207,14 +207,14 @@ export function NewDucapPanel({ open, onClose, onCreated }: Props) {
             </Button>
             {step === 'meta' ? (
               <Button
-                variant="primary" size="sm"
+                variant="cta" size="sm"
                 disabled={!companyName.trim() || !productName.trim() || !kbName.trim()}
                 onClick={() => setStep('qa')}
               >
                 Continuar <ChevronRight size={14} />
               </Button>
             ) : (
-              <Button variant="primary" size="sm" disabled={saving} onClick={handleSave}>
+              <Button variant="cta" size="sm" disabled={saving} onClick={handleSave}>
                 {saving ? 'Guardando...' : 'Crear DUCAP'}
               </Button>
             )}

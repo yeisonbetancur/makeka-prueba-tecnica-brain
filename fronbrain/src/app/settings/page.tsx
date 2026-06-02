@@ -8,7 +8,6 @@ import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { useRouter } from "next/navigation";
 import { Settings, ArrowLeft, Plus, Zap } from "lucide-react";
-import { unstable_viewTransition as viewTransition } from "next/navigation";
 
 export default function SettingsPage() {
   const router = useRouter();

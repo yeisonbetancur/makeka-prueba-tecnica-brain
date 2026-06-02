@@ -78,7 +78,7 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <Button variant="primary" size="sm" onClick={() => setPanelOpen(true)}>
+          <Button variant="cta" size="sm" onClick={() => setPanelOpen(true)}>
             <Plus size={14} />
             Nuevo DUCAP
           </Button>
@@ -148,7 +148,7 @@ export default function SettingsPage() {
           ) : ducaps.length === 0 ? (
             <div style={{ padding: '64px 20px', textAlign: 'center' }}>
               <p style={{ color: 'var(--text-lo)', fontSize: 13, marginBottom: 16 }}>No tienes DUCAPs todavía</p>
-              <Button variant="primary" size="sm" onClick={() => setPanelOpen(true)}>
+              <Button variant="cta" size="sm" onClick={() => setPanelOpen(true)}>
                 <Plus size={14} /> Crear tu primer DUCAP
               </Button>
             </div>
