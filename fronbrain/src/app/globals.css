@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ── DARK (default) ── */
+:root {
+  --bg:         #09090f;
+  --surface:    #111118;
+  --surface2:   #1a1a24;
+  --border:     rgba(255,255,255,0.07);
+  --border-md:  rgba(255,255,255,0.12);
+  --text-hi:    #e2e8ff;
+  --text-md:    #9194a8;
+  --text-lo:    #4b4d5e;
+  --violet:     #7c3aed;
+  --violet-lt:  #a78bfa;
+  --violet-dim: #3b1f6e;
+  --danger:     #f87171;
+  --danger-bg:  rgba(248,113,113,0.07);
+  --amber:      #fbbf24;
+  --amber-bg:   rgba(251,191,36,0.08);
+  --amber-bd:   rgba(251,191,36,0.22);
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --theme-transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+/* ── LIGHT ── */
+[data-theme="light"] {
+  --bg:         #f0f0f5;
+  --surface:    #ffffff;
+  --surface2:   #e8e8f0;
+  --border:     rgba(0,0,0,0.08);
+  --border-md:  rgba(0,0,0,0.15);
+  --text-hi:    #0f0f1a;
+  --text-md:    #4b4d6e;
+  --text-lo:    #9194b0;
+  --violet:     #7c3aed;
+  --violet-lt:  #6d28d9;
+  --violet-dim: #ede9fe;
+  --danger:     #dc2626;
+  --danger-bg:  rgba(220,38,38,0.07);
+  --amber:      #d97706;
+  --amber-bg:   rgba(217,119,6,0.08);
+  --amber-bd:   rgba(217,119,6,0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+    transition: var(--theme-transition);
+
+}
+body,
+header,
+main,
+[style*="var(--bg)"],
+[style*="var(--surface)"],
+[style*="var(--border)"] {
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+.no-transition * {
+  transition: none !important;
+}
+
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.4, 0, 1, 1) both vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 500ms cubic-bezier(0, 0, 0.2, 1) both vt-in;
+}
+
+@keyframes vt-out {
+  from { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+  to   { opacity: 0; transform: scale(0.92) translateY(-24px); filter: blur(6px); }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; transform: scale(1.06) translateY(20px); filter: blur(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+}
+
+::selection { background: rgba(124,58,237,0.25); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 99px; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+input, textarea { font-family: var(--font-body); }
