@@ -7,7 +7,7 @@ app = FastAPI(title="DUCAP API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000",
-                   "https://makeka-prueba-tecnica-brain.vercel.app/"],
+                   "https://makeka-prueba-tecnica-brain.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
